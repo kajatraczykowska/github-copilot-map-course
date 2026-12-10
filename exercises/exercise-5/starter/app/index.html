@@ -1,26 +1,22 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <title>Kainos Shop — Product Listing</title>
   <style>
-    /* Deliberately low-contrast text: fails WCAG AA (ratio ~2.7:1) */
-    body { font-family: sans-serif; background: #ffffff; color: #aaaaaa; }
-
-    /* No visible focus ring — keyboard users cannot track focus */
-    *:focus { outline: none; }
+    body { font-family: sans-serif; background: #ffffff; color: #595959; }
 
     nav { background: #0066cc; padding: 10px; }
-    nav a { color: #0066cc; text-decoration: none; margin: 0 8px; } /* same colour as bg — invisible */
+    nav a { color: #fff; text-decoration: none; margin: 0 8px; }
 
     main { max-width: 800px; margin: 0 auto; padding: 20px; }
 
     .product-card { border: 1px solid #ccc; padding: 16px; margin-bottom: 16px; }
-    .product-card img { width: 120px; height: 120px; } /* no alt attribute */
+    .product-card img { width: 120px; height: 120px; }
 
-    .badge { background: #ff0000; color: #ff3333; padding: 2px 6px; border-radius: 3px; } /* red on red */
+    .badge { background: #b00020; color: #fff; padding: 2px 6px; border-radius: 3px; }
 
-    footer { background: #333; color: #555; padding: 20px; } /* low contrast */
+    footer { background: #333; color: #fff; padding: 20px; }
   </style>
 </head>
 <body>
@@ -45,48 +41,41 @@
       <h2>Featured products</h2>
 
       <div class="product-card">
-        <!-- img missing alt attribute -->
-        <img src="product-1.jpg" />
+        <img src="product-1.jpg" alt="Wireless headphones" />
         <div>
           <p>Wireless Headphones</p>
           <!-- Colour-only indication of status — fails WCAG 1.4.1 -->
           <span class="badge">SALE</span>
           <p>£49.99</p>
 
-          <!-- Button is a <div>, not a <button> — not keyboard-accessible -->
-          <div onclick="addToCart(1)" style="background:#0066cc; color:#fff; padding:8px 12px; cursor:pointer; display:inline-block;">
+          <button type="button" onclick="addToCart(1)" style="background:#0066cc; color:#fff; padding:8px 12px; cursor:pointer; display:inline-block; border:0; font:inherit;">
             Add to cart
-          </div>
+          </button>
         </div>
       </div>
 
       <div class="product-card">
-        <!-- img missing alt attribute -->
-        <img src="product-2.jpg" />
+        <img src="product-2.jpg" alt="USB-C hub" />
         <div>
           <p>USB-C Hub</p>
           <span class="badge">NEW</span>
           <p>£29.99</p>
-          <div onclick="addToCart(2)" style="background:#0066cc; color:#fff; padding:8px 12px; cursor:pointer; display:inline-block;">
+          <button type="button" onclick="addToCart(2)" style="background:#0066cc; color:#fff; padding:8px 12px; cursor:pointer; display:inline-block; border:0; font:inherit;">
             Add to cart
-          </div>
+          </button>
         </div>
       </div>
     </section>
 
     <section>
-      <!-- Form labels are not associated with their inputs -->
       <h2>Newsletter sign-up</h2>
       <form>
-        <p>Email address:</p>
-        <!-- input has no id, label has no for attribute — not associated -->
-        <input type="text" placeholder="your@email.com" />
+        <p><label for="newsletter-email">Email address:</label></p>
+        <input id="newsletter-email" type="text" placeholder="your@email.com" />
         <p>Preferences:</p>
-        <!-- Checkboxes have no labels at all -->
-        <input type="checkbox" /> Weekly deals<br />
-        <input type="checkbox" /> New arrivals<br />
-        <!-- Submit button has no text — icon only, no aria-label -->
-        <button type="submit">&#9654;</button>
+        <label><input type="checkbox" /> Weekly deals</label><br />
+        <label><input type="checkbox" /> New arrivals</label><br />
+        <button type="submit" aria-label="Sign up for the newsletter">&#9654;</button>
       </form>
     </section>
   </main>
