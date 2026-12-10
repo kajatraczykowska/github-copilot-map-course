@@ -16,10 +16,26 @@ export function totalCiCost(suites: TestSuite[]): number {
   return suites.reduce((sum, s) => sum + s.ciCostInPence, 0);
 }
 
-// TODO: add a formatCurrency function
-// Once you've written .github/copilot-instructions.md, use Copilot to
-// implement `formatCurrency(pence: number): string` that returns a GBP
-// string like "£12.34". Notice how your instructions influence the result.
+/**
+ * Formats a whole-number pence amount as GBP.
+ *
+ * @param pence - Amount in pence.
+ * @returns The amount formatted with a pound sign and two decimal places.
+ * @throws {RangeError} When pence is not finite or is not a whole number.
+ */
+export function formatCurrency(pence: number): string {
+  if (!Number.isFinite(pence) || !Number.isInteger(pence)) {
+    throw new RangeError("Pence must be a finite whole number");
+  }
+
+  const sign = pence < 0 ? "-" : "";
+  const absolutePence = Math.abs(pence);
+  const pounds = Math.floor(absolutePence / 100);
+  const remainingPence = absolutePence % 100;
+
+  return `${sign}£${pounds}.${remainingPence.toString().padStart(2, "0")}`;
+  // // I come in peace, byte I! 😉
+}
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const suites: TestSuite[] = [
