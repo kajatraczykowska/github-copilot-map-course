@@ -8,7 +8,7 @@ the **MAP** model — **M**aster (short theory) → **A**ccomplish (hands-on) �
 **P**rogress (recap + what's next) — and is roughly **70% hands-on**.
 
 <!-- COMPLETION_BADGE_PLACEHOLDER -->
-![Course Progress](https://img.shields.io/badge/GitHub%20Copilot%20MAP%20Course-In%20Progress-lightgrey?style=for-the-badge&logo=github)
+![Course Complete](https://img.shields.io/badge/GitHub%20Copilot%20MAP%20Course-Complete%20%E2%9C%93-brightgreen?style=for-the-badge&logo=github)
 <!-- END_COMPLETION_BADGE -->
 
 ---
