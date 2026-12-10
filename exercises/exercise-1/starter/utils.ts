@@ -15,8 +15,11 @@
  * @example toTestCaseTitle("login_test_invalid_password") // => "Login Test Invalid Password"
  */
 export function toTestCaseTitle(rawName: string): string {
-  // TODO: implement
-  throw new Error("not implemented");
+  // replace underscores with spaces and capitalise the first letter of each word
+  return rawName
+    .split("_")
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
 }
 
 /**
@@ -25,8 +28,12 @@ export function toTestCaseTitle(rawName: string): string {
  * @example tagFrequencies(["smoke", "regression", "smoke"]) // => { smoke: 2, regression: 1 }
  */
 export function tagFrequencies(tags: string[]): Record<string, number> {
-  // TODO: implement
-  throw new Error("not implemented");
+  // Count how many times each tag appears across a set of test cases.
+  const frequencies: Record<string, number> = {};
+  for (const tag of tags) {
+    frequencies[tag] = (frequencies[tag] || 0) + 1;
+  }
+  return frequencies;
 }
 
 /**
@@ -36,8 +43,10 @@ export function tagFrequencies(tags: string[]): Record<string, number> {
  * @example clamp(12, 0, 3) // => 3
  */
 export function clamp(value: number, low: number, high: number): number {
-  // TODO: implement
-  throw new Error("not implemented");
+  // Constrain `value` to the inclusive range [`low`, `high`]
+  if (value < low) return low;
+  if (value > high) return high;
+  return value;
 }
 
 /**
@@ -51,8 +60,7 @@ export function averageTestDurationMs(durationsMs: number[]): number {
   for (const n of durationsMs) {
     total += n;
   }
-  // Bug: dividing by the wrong value
-  return total / (durationsMs.length - 1);
+  return durationsMs.length === 0 ? 0 : total / durationsMs.length;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
